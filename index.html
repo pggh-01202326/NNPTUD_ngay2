@@ -39,6 +39,15 @@
     </div>
 
     <div class="container">
+        <!-- Nút thêm sản phẩm -->
+        <div class="row mb-3">
+            <div class="col">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">
+                    <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+                </button>
+            </div>
+        </div>
+
         <!-- Search and Sort Section -->
         <div class="row mb-4">
             <div class="col-md-6 mb-3 mb-md-0">
@@ -49,17 +58,17 @@
             </div>
             <div class="col-md-6">
                 <div class="btn-group w-100" role="group">
-                    <button class="btn btn-outline-primary" onclick="sortProducts('name-asc')">
-                        <i class="bi bi-sort-alpha-down"></i>
+                    <button class="btn btn-outline-primary" onclick="sortPosts('name-asc')">
+                        <i class="bi bi-sort-alpha-down"></i> A-Z
                     </button>
-                    <button class="btn btn-outline-primary" onclick="sortProducts('name-desc')">
-                        <i class="bi bi-sort-alpha-up"></i>
+                    <button class="btn btn-outline-primary" onclick="sortPosts('name-desc')">
+                        <i class="bi bi-sort-alpha-up"></i> Z-A
                     </button>
-                    <button class="btn btn-outline-primary" onclick="sortProducts('price-asc')">
-                        <i class="bi bi-sort-numeric-down"></i>
+                    <button class="btn btn-outline-primary" onclick="sortPosts('price-asc')">
+                        <i class="bi bi-sort-numeric-down"></i> Giá tăng
                     </button>
-                    <button class="btn btn-outline-primary" onclick="sortProducts('price-desc')">
-                        <i class="bi bi-sort-numeric-up"></i>
+                    <button class="btn btn-outline-primary" onclick="sortPosts('price-desc')">
+                        <i class="bi bi-sort-numeric-up"></i> Giá giảm
                     </button>
                 </div>
             </div>
@@ -76,13 +85,85 @@
                             <th style="width: 35%;">Mô tả</th>
                             <th style="width: 15%;">Danh mục</th>
                             <th style="width: 12%;">Giá</th>
+                            <th style="width: 8%;">Comments</th>
                             <th style="width: 13%;">Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody id="productsContainer">
+                    <tbody id="postsContainer">
                         <!-- Products will be inserted here -->
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thêm sản phẩm -->
+    <div class="modal fade" id="postModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm sản phẩm mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="postForm">
+                        <div class="mb-3">
+                            <label class="form-label">Tên sản phẩm</label>
+                            <input type="text" class="form-control" id="postTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Giá</label>
+                            <input type="number" class="form-control" id="postPrice" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-control" id="postDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Danh mục</label>
+                            <select class="form-select" id="postCategory" required>
+                                <option value="">Chọn danh mục</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothes">Clothes</option>
+                                <option value="Shoes">Shoes</option>
+                                <option value="Food">Food</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">URL hình ảnh</label>
+                            <input type="url" class="form-control" id="postImage" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="addPost()">Thêm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal comments -->
+    <div class="modal fade" id="commentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Comments - <span id="commentPostTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="commentsContainer" class="mb-3"></div>
+                    
+                    <hr>
+                    <h6>Thêm comment mới</h6>
+                    <div class="mb-2">
+                        <input type="text" class="form-control mb-2" id="commentAuthor" placeholder="Tên của bạn">
+                        <textarea class="form-control mb-2" id="commentContent" rows="2" placeholder="Nội dung comment"></textarea>
+                        <button class="btn btn-primary btn-sm" onclick="addComment()">
+                            <i class="bi bi-send"></i> Gửi
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
